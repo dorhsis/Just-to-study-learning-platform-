@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered English teacher using Gemini AI. Determine your English level and learn with personalized lessons based on English File methodology.">
+    <title>just to study — Your Personal English Teacher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=1.0.2">
+</head>
+<body data-screen="landing">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PARTICLES BACKGROUND                        -->
+    <!-- ═══════════════════════════════════════════ -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- THEME TOGGLE (GLOBAL)                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <button id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Toggle dark mode">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+    </button>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- USER GREETING (LANDING)                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="landing-user-info" class="landing-user-info">
+        <span id="user-greeting" class="user-greeting"></span>
+        <button id="btn-landing-login" class="btn btn-ghost btn-sm">Log In</button>
+        <button id="btn-landing-logout" class="btn btn-ghost btn-sm" style="display:none">Log Out</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 1: LANDING PAGE                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-landing" class="screen active">
+        <div class="landing-container">
+            <div class="landing-hero">
+                <div class="brand-badge">
+                    <span class="brand-icon">🎓</span>
+                    <span>Powered by Gemini AI</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Your Personal</span>
+                    <span class="title-line gradient-text">AI English Teacher</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Master English with an intelligent tutor that adapts to your level. 
+                    Powered by Google Gemini AI and the proven English File methodology.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Level Assessment</h3>
+                        <p>Adaptive test to determine your CEFR level (A1–C2)</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🗣️</div>
+                        <h3>AI Conversations</h3>
+                        <p>Practice with a realistic teacher who speaks and explains</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>English File Method</h3>
+                        <p>Structured lessons: Grammar, Vocabulary, Communication</p>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button id="btn-start" class="btn btn-primary btn-lg">
+                        <span>Start Learning</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button id="btn-skip-to-chat" class="btn btn-ghost btn-lg">
+                        I know my level →
+                    </button>
+                </div>
+            </div>
+            <div class="landing-teacher">
+                <div class="teacher-card-landing">
+                    <div class="teacher-glow"></div>
+                    <img src="assets/teacher.png" alt="Emma — your AI English teacher" class="teacher-photo-landing" id="teacher-landing-img">
+                    <div class="teacher-info-landing">
+                        <h3>Emma Wilson</h3>
+                        <p>Your AI English Teacher</p>
+                        <div class="teacher-stats">
+                            <div class="stat"><span class="stat-value">24/7</span><span class="stat-label">Available</span></div>
+                            <div class="stat"><span class="stat-value">A1-C2</span><span class="stat-label">All Levels</span></div>
+                            <div class="stat"><span class="stat-value">🎤</span><span class="stat-label">Voice</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 2: AUTH / LOGIN                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-auth" class="screen">
+        <div class="centered-container">
+            <div class="glass-card auth-card">
+                <h2 class="auth-title">Welcome to just to study</h2>
+                <p class="auth-subtitle">Log in to save your progress and chat history.</p>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+
+                <form id="auth-form" class="auth-form">
+                    <div class="input-group">
+                        <label for="auth-email">Email</label>
+                        <input type="email" id="auth-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" required placeholder="••••••••">
+                    </div>
+                    <div id="auth-error" class="auth-error"></div>
+                    <a href="#" id="btn-forgot-password" class="forgot-password-link">Forgot your password?</a>
+                    <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-lg w-100">
+                        Log In
+                    </button>
+                </form>
+                
+                <div class="auth-divider"><span>OR</span></div>
+                
+                <button id="btn-auth-google" class="btn btn-ghost btn-lg w-100 btn-google">
+                    <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Continue with Google
+                </button>
+
+                <button id="btn-auth-back" class="btn btn-ghost w-100" style="margin-top: 16px;">
+                    ← Back
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 3: LEVEL TEST                        -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-test" class="screen">
+        <div class="test-container">
+            <div class="test-header">
+                <div class="test-progress-info">
+                    <span id="test-question-num">Question 1</span>
+                    <span id="test-question-total">of 25</span>
+                </div>
+                <div class="test-progress-bar">
+                    <div id="test-progress-fill" class="progress-fill" style="width: 4%"></div>
+                </div>
+                <div class="test-level-indicator">
+                    <span>Estimated: </span>
+                    <span id="test-current-level" class="level-badge">A1</span>
+                </div>
+            </div>
+            <div class="glass-card test-question-card">
+                <div id="test-category" class="question-category">Grammar</div>
+                <h2 id="test-question" class="question-text">Loading question...</h2>
+                <div id="test-options" class="options-grid">
+                    <!-- Options will be injected -->
+                </div>
+            </div>
+            <div class="test-footer">
+                <button id="btn-quit-test" class="btn btn-ghost btn-sm">
+                    ← Quit Test
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 4: TEST RESULTS                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-results" class="screen">
+        <div class="centered-container">
+            <div class="glass-card results-card">
+                <div class="results-confetti" id="confetti-container"></div>
+                <div class="results-level-circle">
+                    <svg viewBox="0 0 120 120" class="level-ring">
+                        <circle cx="60" cy="60" r="54" class="ring-bg"/>
+                        <circle cx="60" cy="60" r="54" class="ring-fill" id="results-ring-fill"/>
+                    </svg>
+                    <span id="results-level" class="level-text">B1</span>
+                </div>
+                <h2 id="results-title" class="results-title">Intermediate</h2>
+                <p id="results-description" class="results-description">
+                    You have a good grasp of English fundamentals...
+                </p>
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <span class="result-stat-value" id="results-correct">0</span>
+                        <span class="result-stat-label">Correct</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-value" id="results-total">0</span>
+                        <span class="result-stat-label">Questions</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-value" id="results-accuracy">0%</span>
+                        <span class="result-stat-label">Accuracy</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button id="btn-start-learning" class="btn btn-primary btn-lg">
+                        <span>Start Learning with Emma</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button id="btn-retake-test" class="btn btn-ghost">Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 5: LEVEL SELECTOR (skip test)        -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-level-select" class="screen">
+        <div class="centered-container">
+            <div class="glass-card level-select-card">
+                <h2>Select Your English Level</h2>
+                <p class="card-description">Choose the level that best describes your current English proficiency.</p>
+                <div class="levels-grid">
+                    <button class="level-option" data-level="A1">
+                        <span class="level-code">A1</span>
+                        <span class="level-name">Beginner</span>
+                        <span class="level-desc">Basic words and phrases</span>
+                    </button>
+                    <button class="level-option" data-level="A2">
+                        <span class="level-code">A2</span>
+                        <span class="level-name">Elementary</span>
+                        <span class="level-desc">Simple everyday expressions</span>
+                    </button>
+                    <button class="level-option" data-level="B1">
+                        <span class="level-code">B1</span>
+                        <span class="level-name">Pre-Intermediate</span>
+                        <span class="level-desc">Main points of familiar topics</span>
+                    </button>
+                    <button class="level-option" data-level="B2">
+                        <span class="level-code">B2</span>
+                        <span class="level-name">Intermediate</span>
+                        <span class="level-desc">Complex texts and discussions</span>
+                    </button>
+                    <button class="level-option" data-level="C1">
+                        <span class="level-code">C1</span>
+                        <span class="level-name">Upper-Intermediate</span>
+                        <span class="level-desc">Fluent spontaneous speech</span>
+                    </button>
+                    <button class="level-option" data-level="C2">
+                        <span class="level-code">C2</span>
+                        <span class="level-name">Advanced</span>
+                        <span class="level-desc">Near-native proficiency</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCREEN 6: AI TEACHER CHAT                   -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="screen-chat" class="screen">
+        <div class="chat-layout">
+            <!-- Sidebar -->
+            <aside class="chat-sidebar" id="chat-sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-brand">
+                        <img src="assets/logo.png" alt="just to study" style="height: 32px; object-fit: contain;">
+                    </div>
+                    <button id="btn-toggle-sidebar" class="btn-icon sidebar-toggle" aria-label="Toggle sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="sidebar-user-level">
+                    <span>Your Level</span>
+                    <span id="sidebar-level" class="level-badge level-badge-lg">B1</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <h4 class="sidebar-nav-title">Learning Modes</h4>
+                    <button class="sidebar-nav-item active" data-mode="lesson" id="nav-lesson">
+                        <span class="nav-icon">📖</span>
+                        <span>Structured Lesson</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-mode="practice" id="nav-practice">
+                        <span class="nav-icon">💬</span>
+                        <span>Free Practice</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-mode="grammar" id="nav-grammar">
+                        <span class="nav-icon">📝</span>
+                        <span>Grammar Focus</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-mode="vocabulary" id="nav-vocabulary">
+                        <span class="nav-icon">📚</span>
+                        <span>Vocabulary Builder</span>
+                    </button>
+                    <button class="sidebar-nav-item" data-mode="speaking" id="nav-speaking">
+                        <span class="nav-icon">🗣️</span>
+                        <span>Speaking Club (Call)</span>
+                    </button>
+                </nav>
+                <div class="sidebar-settings">
+                    <h4 class="sidebar-nav-title">Settings</h4>
+                    
+                    <div class="setting-control">
+                        <label for="theme-enabled">Dark Mode</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="theme-enabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-control">
+                        <label for="voice-enabled">Teacher Voice</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="voice-enabled" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-control" style="margin-top: 8px;">
+                        <button id="btn-logout" class="btn btn-ghost" style="width: 100%; justify-content: center; padding: 8px;">Log Out</button>
+                    </div>
+                    <div class="voice-control">
+                        <label for="voice-speed">Speed</label>
+                        <input type="range" id="voice-speed" min="0.5" max="1.5" step="0.1" value="0.9" class="range-slider">
+                    </div>
+                </div>
+                <div class="sidebar-footer">
+                    <button id="btn-retake-from-chat" class="btn btn-ghost btn-sm btn-full">📊 Retake Level Test</button>
+                </div>
+            </aside>
+
+            <!-- Chat Main Area -->
+            <main class="chat-main">
+                <div class="chat-top-bar">
+                    <button id="btn-open-sidebar" class="btn-icon sidebar-open-btn" aria-label="Open sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="chat-teacher-bar">
+                        <div class="teacher-avatar-sm">
+                            <img src="assets/teacher.png" alt="Emma" class="avatar-img-sm">
+                            <span class="avatar-status online" id="teacher-status"></span>
+                        </div>
+                        <div class="teacher-bar-info">
+                            <span class="teacher-bar-name">Emma Wilson</span>
+                            <span class="teacher-bar-status" id="teacher-status-text">Online • Ready to teach</span>
+                        </div>
+                    </div>
+                    <button id="btn-call-emma" class="btn-icon" aria-label="Call Emma" title="Call Emma (Speaking Practice)" style="color: var(--accent-primary);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </button>
+                    <button id="btn-clear-chat" class="btn-icon" aria-label="Clear chat">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be injected here -->
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <textarea id="chat-input" class="chat-input" placeholder="Type your message or click the mic to speak..." rows="1"></textarea>
+                        <button id="btn-mic" class="btn-mic" aria-label="Speak">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                        </button>
+                        <button id="btn-send" class="btn-send" aria-label="Send message" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                    <p class="chat-input-hint">Press <kbd>Enter</kbd> to send, <kbd>Shift+Enter</kbd> for new line</p>
+                </div>
+
+                <!-- Speaking Mode (Voice Call) Overlay -->
+                <div id="speaking-overlay" class="speaking-overlay" style="display: none;">
+                    <div class="speaking-overlay-content">
+                        <div class="call-header">
+                            <span class="call-indicator">● LIVE SPEAKING PRACTICE</span>
+                        </div>
+
+                        <div class="call-avatar-wrapper">
+                            <div class="call-avatar-pulse" id="call-pulse-1"></div>
+                            <div class="call-avatar-pulse-2" id="call-pulse-2"></div>
+                            <img src="assets/teacher.png" alt="Emma Wilson" class="call-avatar-img">
+                        </div>
+
+                        <h3 class="call-teacher-name">Emma Wilson</h3>
+                        <p class="call-status" id="call-status">Connecting...</p>
+
+                        <div class="voice-visualizer" id="call-visualizer">
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                            <div class="vis-bar"></div>
+                        </div>
+
+                        <div class="call-transcript-container">
+                            <div class="call-subtitle call-subtitle-ai" id="call-subtitle-ai">
+                                Waiting for connection...
+                            </div>
+                            <div class="call-subtitle call-subtitle-user" id="call-subtitle-user">
+                                You: (Listening...)
+                            </div>
+                        </div>
+
+                        <div class="call-controls">
+                            <button id="btn-call-mute" class="btn-call-action btn-mute" title="Pause / Resume Microphone">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                            </button>
+                            <button id="btn-call-end" class="btn-call-action btn-end" title="End Call">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" transform="rotate(135 12 12)"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- LOADING OVERLAY                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p id="loading-text">Connecting to AI...</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="voice.js"></script>
+    <script src="level-test.js"></script>
+    <script src="ai-teacher.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
